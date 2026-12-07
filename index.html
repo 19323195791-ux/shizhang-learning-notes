@@ -37,6 +37,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z" /></svg>
           <span>今日概览</span>
         </a>
+        <a class="nav-item" href="#records" data-nav="records">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5V4Z" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>
+          <span>课程记录</span>
+          <span class="nav-count">3</span>
+        </a>
         <a class="nav-item" href="#notes" data-nav="notes">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6V3Z" /><path d="M15 3v4h4M9 11h6M9 15h6" /></svg>
           <span>全部笔记</span>
@@ -112,25 +117,25 @@
           <div class="dashboard-grid">
             <article class="focus-card reveal delay-1">
               <div class="focus-card-content">
-                <span class="card-kicker">CONTINUE LEARNING</span>
-                <span class="subject-tag">前端基础</span>
-                <h2>把 JavaScript 事件循环<br />讲给未来的自己</h2>
-                <p>上一次停在这里：宏任务、微任务与渲染时机。</p>
+                <span class="card-kicker">COURSE HIGHLIGHT</span>
+                <span class="subject-tag">人工智能应用课</span>
+                <h2>利用 Codex 接入 DeepSeek<br />做出并发布网站程序</h2>
+                <p>从理解需求、协作编程，到通过 GitHub 发布上线。</p>
                 <div class="focus-progress">
-                  <div class="progress-meta"><span>本篇进度</span><strong id="focus-progress-label">72%</strong></div>
-                  <div class="progress-track"><span id="focus-progress-bar" style="width: 72%"></span></div>
+                  <div class="progress-meta"><span>课程进度</span><strong id="focus-progress-label">100%</strong></div>
+                  <div class="progress-track"><span id="focus-progress-bar" style="width: 100%"></span></div>
                 </div>
-                <button class="light-button" type="button" data-note-open="js-event-loop">
-                  继续阅读
+                <button class="light-button" type="button" data-records-open="2">
+                  查看课程记录
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
                 </button>
               </div>
               <div class="focus-orbit" aria-hidden="true">
                 <span class="orbit orbit-a"></span>
                 <span class="orbit orbit-b"></span>
-                <span class="orbit-core">JS</span>
-                <span class="orbit-note note-a">call stack</span>
-                <span class="orbit-note note-b">microtask</span>
+                <span class="orbit-core">AI</span>
+                <span class="orbit-note note-a">Codex</span>
+                <span class="orbit-note note-b">DeepSeek</span>
                 <span class="orbit-dot dot-a"></span>
                 <span class="orbit-dot dot-b"></span>
               </div>
@@ -162,8 +167,8 @@
           </div>
 
           <div class="section-heading reveal">
-            <div><span class="section-no">01</span><h2>正在学习</h2></div>
-            <a href="#paths">查看学习路径 <span>→</span></a>
+            <div><span class="section-no">01</span><h2>三节课学习记录</h2></div>
+            <a href="#records">查看完整记录 <span>→</span></a>
           </div>
           <div class="learning-grid" id="learning-grid"></div>
 
@@ -196,6 +201,47 @@
               </div>
             </section>
           </div>
+        </section>
+
+        <section class="view" id="view-records" aria-labelledby="records-heading">
+          <div class="page-heading records-heading">
+            <div>
+              <p class="eyebrow">AI APPLICATION COURSE</p>
+              <h1 id="records-heading">人工智能应用课</h1>
+              <p>三节课，从认识人工智能到做出网站，再到把作品发布出去。</p>
+            </div>
+            <span class="course-badge"><i></i> 课程已记录</span>
+          </div>
+
+          <div class="records-summary">
+            <article>
+              <span>课程数量</span>
+              <strong>03</strong>
+              <small>节课</small>
+            </article>
+            <article>
+              <span>核心能力</span>
+              <strong>03</strong>
+              <small>AI · Code · GitHub</small>
+            </article>
+            <article>
+              <span>课程成果</span>
+              <strong>01</strong>
+              <small>个已上线作品</small>
+            </article>
+            <article class="course-progress-summary">
+              <span>课程状态</span>
+              <strong>100%</strong>
+              <div class="progress-track"><span style="width: 100%"></span></div>
+            </article>
+          </div>
+
+          <div class="records-intro">
+            <span class="section-no">LEARNING LOG</span>
+            <h2>我的学习轨迹</h2>
+            <p>记录每一节课解决的问题、形成的能力，以及下一步可以继续深入的方向。</p>
+          </div>
+          <div class="lesson-record-list" id="lesson-record-list"></div>
         </section>
 
         <section class="view" id="view-notes" aria-labelledby="notes-heading">

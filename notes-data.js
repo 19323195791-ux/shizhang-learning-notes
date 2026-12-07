@@ -3,6 +3,42 @@ window.SITE_CONFIG = {
   siteName: "拾章",
 };
 
+window.LEARNING_RECORDS = [
+  {
+    lesson: 1,
+    course: "人工智能应用课",
+    status: "已完成",
+    title: "初认识人工智能",
+    summary: "从基本概念出发，认识人工智能能做什么、如何工作，以及它在真实任务中的能力和边界。",
+    gain: "先理解问题，再选择 AI 工具；把人工智能看作协作伙伴，而不是替自己思考的答案机器。",
+    points: ["人工智能基本概念", "常见应用场景", "能力与使用边界"],
+    color: "coral",
+    icon: "AI",
+  },
+  {
+    lesson: 2,
+    course: "人工智能应用课",
+    status: "已完成",
+    title: "利用 Codex 接入 DeepSeek，辅助编写网站程序",
+    summary: "把需求拆解、模型能力与代码实现连接起来，体验 AI 辅助完成网站程序从想法到页面的过程。",
+    gain: "学会把目标描述成清晰任务，通过 Codex 修改代码、接入 DeepSeek，并逐步检查运行结果。",
+    points: ["需求拆解", "Codex 协作编程", "DeepSeek 接入"],
+    color: "green",
+    icon: "⌘",
+  },
+  {
+    lesson: 3,
+    course: "人工智能应用课",
+    status: "已完成",
+    title: "学习 GitHub",
+    summary: "认识代码托管与版本管理的基本流程，理解仓库、提交和 GitHub Pages 如何协作完成发布。",
+    gain: "完成仓库创建、文件上传和 Pages 部署，知道网站代码如何从本地走向公开访问。",
+    points: ["仓库与提交", "版本管理", "GitHub Pages"],
+    color: "blue",
+    icon: "GH",
+  },
+];
+
 window.NOTES = [
   {
     id: "js-event-loop",

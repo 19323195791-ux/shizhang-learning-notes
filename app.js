@@ -1,4 +1,5 @@
 const NOTES = window.NOTES || [];
+const LEARNING_RECORDS = window.LEARNING_RECORDS || [];
 const SITE_CONFIG = window.SITE_CONFIG || { ownerName: "学习者", siteName: "拾章" };
 const STORAGE_KEYS = {
   theme: "shizhang-theme",
@@ -118,27 +119,82 @@ function noteCard(note) {
   `;
 }
 
+function lessonPreviewCard(record) {
+  return `
+    <article class="learning-card lesson-preview" data-records-open="${record.lesson}" tabindex="0" role="link" aria-label="查看第 ${record.lesson} 课学习记录">
+      <div class="lesson-card-head">
+        <span class="lesson-number">第 0${record.lesson} 课</span>
+        <span class="lesson-status">${escapeHtml(record.status)}</span>
+      </div>
+      <div class="lesson-symbol ${escapeHtml(record.color)}">${escapeHtml(record.icon)}</div>
+      <span class="note-category">${escapeHtml(record.course)}</span>
+      <h3>${escapeHtml(record.title)}</h3>
+      <p class="lesson-summary">${escapeHtml(record.summary)}</p>
+      <div class="lesson-points">
+        ${record.points.slice(0, 2).map((point) => `<span>${escapeHtml(point)}</span>`).join("")}
+      </div>
+      <div class="lesson-card-footer">
+        <span>学习记录 0${record.lesson} / 03</span>
+        <span>查看详情 →</span>
+      </div>
+    </article>
+  `;
+}
+
+function lessonRecord(record) {
+  return `
+    <article class="lesson-record" id="lesson-record-${record.lesson}">
+      <div class="record-rail">
+        <span>LESSON</span>
+        <strong>${String(record.lesson).padStart(2, "0")}</strong>
+        <i></i>
+      </div>
+      <div class="record-panel">
+        <div class="record-top">
+          <div class="record-icon ${escapeHtml(record.color)}">${escapeHtml(record.icon)}</div>
+          <div class="record-title">
+            <span>第 ${record.lesson} 课 · ${escapeHtml(record.course)}</span>
+            <h2>${escapeHtml(record.title)}</h2>
+          </div>
+          <span class="record-status">${escapeHtml(record.status)}</span>
+        </div>
+        <p class="record-summary">${escapeHtml(record.summary)}</p>
+        <div class="record-content-grid">
+          <div class="record-knowledge">
+            <span class="record-label">核心知识点</span>
+            <div class="record-points">
+              ${record.points.map((point) => `<span>${escapeHtml(point)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="record-gain">
+            <span class="record-label">本节收获</span>
+            <p>${escapeHtml(record.gain)}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderLearningRecords() {
+  const preview = $("#learning-grid");
+  if (preview) {
+    preview.innerHTML = LEARNING_RECORDS.map(lessonPreviewCard).join("");
+  }
+
+  const fullList = $("#lesson-record-list");
+  if (fullList) {
+    fullList.innerHTML = LEARNING_RECORDS.map(lessonRecord).join("");
+  }
+}
+
 function renderHome() {
   const notes = allNotes();
-  const learningNotes = notes.filter((note) => note.progress > 0 && note.progress < 100).slice(0, 3);
   const recentNotes = [...notes]
     .sort((a, b) => b.updated.localeCompare(a.updated))
     .slice(0, 4);
 
-  $("#learning-grid").innerHTML = learningNotes
-    .map(
-      (note, index) => `
-        <article class="learning-card" data-note-open="${escapeHtml(note.id)}" tabindex="0" role="link">
-          <div class="learning-index">0${index + 1}</div>
-          <div class="learning-icon ${escapeHtml(note.accent)}">${escapeHtml(note.icon)}</div>
-          <span class="note-category">${escapeHtml(note.category)}</span>
-          <h3>${escapeHtml(note.title)}</h3>
-          <div class="mini-progress-label"><span>学习进度</span><strong>${note.progress}%</strong></div>
-          <div class="progress-track"><span style="width: ${note.progress}%"></span></div>
-        </article>
-      `
-    )
-    .join("");
+  renderLearningRecords();
 
   $("#recent-list").innerHTML = recentNotes
     .map(
@@ -286,6 +342,14 @@ function setView(nextView, noteId) {
   if (nextView === "notes") {
     renderLibrary();
     document.title = "全部笔记 · 拾章";
+  } else if (nextView === "records") {
+    renderLearningRecords();
+    document.title = "人工智能应用课 · 拾章";
+    if (noteId) {
+      window.setTimeout(() => {
+        document.getElementById(`lesson-record-${noteId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+    }
   } else if (nextView === "tags") {
     renderTags();
     document.title = "知识标签 · 拾章";
@@ -304,7 +368,7 @@ function setView(nextView, noteId) {
 function route() {
   const hash = decodeURIComponent(location.hash.replace(/^#/, "")) || "home";
   const [view, ...rest] = hash.split("/");
-  const validViews = ["home", "notes", "paths", "tags", "note"];
+  const validViews = ["home", "records", "notes", "paths", "tags", "note"];
   if (!validViews.includes(view)) {
     location.hash = "#home";
     return;
@@ -412,6 +476,12 @@ function saveNewNote(event) {
 }
 
 function handleDocumentClick(event) {
+  const recordTrigger = event.target.closest("[data-records-open]");
+  if (recordTrigger) {
+    location.hash = `#records/${recordTrigger.dataset.recordsOpen}`;
+    return;
+  }
+
   const noteTrigger = event.target.closest("[data-note-open]");
   if (noteTrigger) {
     location.hash = `#note/${noteTrigger.dataset.noteOpen}`;
@@ -508,7 +578,11 @@ function bindEvents() {
     } else if (!isTyping && event.key.toLowerCase() === "n") {
       event.preventDefault();
       openModal("editor-modal");
-    } else if (event.key === "Enter" && document.activeElement?.classList.contains("note-card")) {
+    } else if (
+      event.key === "Enter" &&
+      (document.activeElement?.classList.contains("note-card") ||
+        document.activeElement?.classList.contains("lesson-preview"))
+    ) {
       document.activeElement.click();
     }
   });
