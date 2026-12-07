@@ -6,6 +6,7 @@ window.SITE_CONFIG = {
 window.LEARNING_RECORDS = [
   {
     lesson: 1,
+    noteId: "ai-intro",
     course: "人工智能应用课",
     status: "已完成",
     title: "初认识人工智能",
@@ -17,6 +18,7 @@ window.LEARNING_RECORDS = [
   },
   {
     lesson: 2,
+    noteId: "codex-deepseek-website",
     course: "人工智能应用课",
     status: "已完成",
     title: "利用 Codex 接入 DeepSeek，辅助编写网站程序",
@@ -28,6 +30,7 @@ window.LEARNING_RECORDS = [
   },
   {
     lesson: 3,
+    noteId: "github-practice",
     course: "人工智能应用课",
     status: "已完成",
     title: "学习 GitHub",
@@ -41,228 +44,194 @@ window.LEARNING_RECORDS = [
 
 window.NOTES = [
   {
-    id: "js-event-loop",
-    title: "把 JavaScript 事件循环讲给未来的自己",
-    summary: "从调用栈、宏任务和微任务出发，理解浏览器为什么这样安排代码的执行顺序。",
-    category: "前端",
-    tags: ["JavaScript", "异步", "浏览器"],
-    date: "2026-12-06",
-    updated: "2026-12-06",
-    readTime: 12,
-    progress: 72,
-    featured: true,
-    icon: "⌁",
-    accent: "coral",
-    body: `
-      <p class="lead">理解事件循环，不是背下“先微任务后宏任务”这句话，而是回答一个问题：浏览器只有一个主线程，它如何让页面看起来同时在处理很多事？</p>
-      <h2 id="mental-model">先建立一个心智模型</h2>
-      <p>JavaScript 的执行环境像一张工作台。工作台上一次只能处理一件事，这张工作台就是<strong>调用栈</strong>。当同步代码全部执行完，调用栈变空，运行时才会从旁边的事件队列里取下一件事。</p>
-      <div class="article-callout">
-        <span>一句话版本</span>
-        <p>事件循环就是运行时不断检查“调用栈是否为空”，再按规则把任务放上工作台的过程。</p>
-      </div>
-      <h2 id="tasks-and-microtasks">宏任务与微任务</h2>
-      <p>宏任务包括 script、定时器回调、事件回调和网络回调。每个宏任务执行结束后，运行时会先清空微任务队列，然后才考虑下一个宏任务。</p>
-      <pre><code>console.log("A");
-
-setTimeout(() => console.log("B"), 0);
-
-Promise.resolve().then(() => console.log("C"));
-
-console.log("D");</code></pre>
-      <p>输出顺序是 A、D、C、B。同步代码最先执行；Promise 回调进入微任务队列；计时器回调进入宏任务队列。</p>
-      <h2 id="rendering">渲染发生在什么时候</h2>
-      <p>浏览器通常会在一个宏任务及其微任务清空之后，才有机会更新样式、计算布局并绘制页面。因此，一个不会结束的微任务会阻止渲染，一个耗时很长的同步任务也会让页面“卡住”。</p>
-      <div class="article-note-grid">
-        <div><strong>宏任务</strong><span>定时器、DOM 事件、网络回调</span></div>
-        <div><strong>微任务</strong><span>Promise.then、queueMicrotask、MutationObserver</span></div>
-      </div>
-      <h2 id="practice">用一道题检查理解</h2>
-      <p>不要急着运行代码。先标出同步代码、微任务与宏任务，再写出事件循环每一轮做了什么。能解释执行顺序，比记住答案重要。</p>
-      <blockquote>学习运行机制的价值，是让我们在遇到真实性能问题时，知道应该观察哪个环节。</blockquote>
-      <h2 id="summary">我的小结</h2>
-      <p>事件循环的核心规则可以整理为：执行同步代码 → 清空微任务 → 必要时渲染 → 取出下一个宏任务。以后看到异步代码，我会先画出这三层结构，而不是直接猜输出顺序。</p>
-    `,
-  },
-  {
-    id: "css-grid",
-    title: "CSS Grid：用网格重新理解布局",
-    summary: "从轨道、网格线与区域命名入手，整理一份可以直接用于项目的响应式布局清单。",
-    category: "前端",
-    tags: ["CSS", "布局", "响应式"],
+    id: "ai-intro",
+    title: "初认识人工智能：从能力边界开始理解 AI",
+    summary: "建立人工智能、机器学习、深度学习与生成式 AI 的基本框架，学会判断一个任务是否适合交给 AI。",
+    category: "人工智能",
+    tags: ["人工智能", "生成式AI", "基础概念"],
     date: "2026-12-05",
-    updated: "2026-12-05",
-    readTime: 9,
+    updated: "2026-12-07",
+    readTime: 10,
     progress: 100,
     featured: true,
-    icon: "▦",
-    accent: "green",
+    icon: "AI",
+    accent: "coral",
     body: `
-      <p class="lead">Flexbox 擅长处理一维排列，Grid 则把二维关系直接写进布局。真正掌握 Grid 的关键，是同时理解轨道和网格线。</p>
-      <h2 id="tracks">轨道定义空间的骨架</h2>
-      <p><code>grid-template-columns</code> 和 <code>grid-template-rows</code> 负责定义行列轨道。固定列适合明确的桌面布局，而 <code>minmax()</code> 与 <code>repeat()</code> 可以在不同屏幕宽度之间保持内容弹性。</p>
-      <pre><code>.notes {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-}</code></pre>
-      <h2 id="areas">网格区域表达能力</h2>
-      <p>当页面结构稳定时，<code>grid-template-areas</code> 能把布局关系直接画在 CSS 中。它不只是少写几行定位，更重要的是让后来的维护者一眼看懂空间结构。</p>
-      <div class="article-callout"><span>实践建议</span><p>先在纸上画结构，再决定 Grid 和 Flex 的分工，不要为了“用上 Grid”而使用它。</p></div>
-      <h2 id="responsive">响应式不是另写一套</h2>
-      <p>优先使用 <code>auto-fit</code>、<code>minmax</code> 和内容驱动的最小宽度，让布局自己适应空间。媒体查询只处理真正需要改变信息结构的地方。</p>
-      <blockquote>好的布局不是每个宽度都写一遍，而是让内容在约束中自然找到位置。</blockquote>
+      <p class="lead">学习人工智能应用，第一步不是立刻记住更多工具名称，而是建立一张概念地图：AI 能处理什么，它如何给出结果，以及哪些结果仍然必须由人判断。</p>
+
+      <h2 id="what-is-ai">人工智能不是一个单一工具</h2>
+      <p><strong>人工智能</strong>是一个很大的领域，目标是让机器表现出类似人类智能的能力。机器学习是实现人工智能的一类方法，它通过数据学习规律；深度学习又是机器学习中的一类方法，使用多层神经网络处理复杂模式；生成式 AI 则侧重于根据已有模式生成文字、图片、代码等内容。</p>
+      <div class="article-note-grid">
+        <div><strong>人工智能</strong><span>研究机器的智能行为与应用</span></div>
+        <div><strong>机器学习</strong><span>从数据中学习规律并完成预测</span></div>
+        <div><strong>生成式 AI</strong><span>生成文字、图片、代码等新内容</span></div>
+        <div><strong>大语言模型</strong><span>理解与生成自然语言的重要模型类型</span></div>
+      </div>
+      <p>这些概念是包含关系，而不是彼此替代。理解层级关系以后，看到“AI 工具”“大模型”“机器学习平台”等词时，就不会把它们混成同一个东西。</p>
+
+      <h2 id="how-it-works">它如何生成一个回答</h2>
+      <p>大语言模型会根据输入的上下文，预测接下来最可能出现的词元组合。它并不是像人一样查到一个固定答案，而是基于训练中形成的统计规律，生成一段看起来连贯、符合语境的内容。</p>
+      <p>这也解释了两个常见现象：回答可能非常流畅，却不一定真实；同一个问题换一种表达，可能得到不同结果。因此，<strong>表达清晰</strong>和<strong>结果核验</strong>是使用 AI 的两项基本能力。</p>
+
+      <h2 id="capabilities">AI 擅长什么</h2>
+      <ul>
+        <li>快速整理、改写和概括信息。</li>
+        <li>根据示例生成初稿、代码或多种方案。</li>
+        <li>识别文本和图片中的常见模式。</li>
+        <li>帮助拆解任务、检查遗漏和提供反馈。</li>
+      </ul>
+      <p>这些能力共同指向一件事：AI 非常适合处理“有明确输入、允许迭代、结果可以被检查”的任务。</p>
+
+      <h2 id="boundaries">必须知道的能力边界</h2>
+      <p>AI 可能生成看似合理但并不存在的事实，这类内容通常被称为“幻觉”。它也可能受到训练数据中的偏见影响，在专业医疗、法律、财务或安全决策中不能直接替代人的责任。</p>
+      <div class="article-callout">
+        <span>我的判断原则</span>
+        <p>越是结果重要、事实密集或涉及隐私的任务，越需要来源核验、人工判断和更严格的权限控制。</p>
+      </div>
+
+      <h2 id="application-method">应用 AI 的四步方法</h2>
+      <p>第一，说明真正要解决的问题；第二，提供必要背景和约束；第三，要求 AI 给出过程或依据；第四，对结果进行测试和核验。把 AI 当作可以反复讨论的协作者，而不是一次提问就交出最终答案的机器。</p>
+      <pre><code>目标：为学习笔记网站设计首页
+背景：使用者是学生，需要在手机上阅读
+约束：第一屏要看到课程记录和继续学习入口
+输出：先给结构方案，再解释设计理由</code></pre>
+
+      <h2 id="my-takeaway">本节课的收获</h2>
+      <blockquote>人工智能的价值不在于替我们思考，而在于放大我们的思考速度；最终判断仍然属于使用者。</blockquote>
+      <p>以后再接触一个新的 AI 工具，我会先问三个问题：它解决什么问题？输入需要什么？输出如何验证？这三问比单纯收藏工具更重要。</p>
     `,
   },
   {
-    id: "database-index",
-    title: "从 B+ 树到索引：数据库为什么能这么快",
-    summary: "用页、树高和顺序扫描三个视角，理解数据库索引真正解决的问题。",
-    category: "后端",
-    tags: ["数据库", "MySQL", "数据结构"],
-    date: "2026-12-03",
-    updated: "2026-12-04",
-    readTime: 15,
-    progress: 45,
-    featured: true,
-    icon: "⌘",
-    accent: "blue",
-    body: `
-      <p class="lead">索引的价值并不是把数据“放得更整齐”，而是减少查找过程中需要访问的数据页数量。</p>
-      <h2 id="page">磁盘按页读取</h2>
-      <p>数据库从磁盘读取数据时，通常以页为单位。一次查找的成本，更多取决于读取了多少页，而不是比较了多少个值。树形索引通过分层缩小范围，让每次读取都更接近目标。</p>
-      <h2 id="b-plus-tree">B+ 树适合做什么</h2>
-      <p>B+ 树的非叶子节点只保存键和子节点指针，能在有限空间里放下更多分支；叶子节点按键有序连接，方便范围查询。它的设计目标与数据库读页模式高度一致。</p>
-      <div class="article-callout"><span>延伸思考</span><p>为什么 MySQL 的 InnoDB 选择 B+ 树，而不是更“教科书式”的二叉搜索树？</p></div>
-      <h2 id="tradeoffs">索引也有成本</h2>
-      <p>联合索引要遵守最左前缀原则，索引列越多，写入维护成本越高。覆盖索引可以减少回表，但会占用更多空间。设计索引必须回到真实查询。</p>
-      <blockquote>索引设计从慢查询开始，不从“能给哪些列加索引”开始。</blockquote>
-    `,
-  },
-  {
-    id: "dynamic-programming",
-    title: "动态规划：从暴力搜索到状态转移",
-    summary: "不背模板，用“重叠子问题”和“状态定义”重新梳理动态规划的思路。",
-    category: "算法",
-    tags: ["算法", "动态规划", "面试"],
-    date: "2026-11-29",
-    updated: "2026-12-02",
-    readTime: 18,
-    progress: 32,
-    featured: false,
-    icon: "∴",
-    accent: "gold",
-    body: `
-      <p class="lead">动态规划最难的部分不是写递推式，而是判断问题是否存在可复用的子结构，并准确描述状态。</p>
-      <h2 id="overlap">从重复计算开始</h2>
-      <p>暴力搜索会重复计算相同的子问题。动态规划先接受这种重复，再加入一张记录表，让每个状态只被计算一次。</p>
-      <h2 id="state">状态是一句完整的话</h2>
-      <p>不要只写 <code>dp[i]</code>。试着用自然语言说明它：<strong>dp[i] 表示处理到第 i 个位置时，能够得到的最大收益</strong>。状态含义越准确，转移方程越容易推导。</p>
-      <pre><code>dp[i] = max(
-  dp[i - 1],
-  dp[i - 2] + value[i]
-)</code></pre>
-      <h2 id="checklist">我的解题清单</h2>
-      <p>先写暴力递归，再找重复状态；明确初始值与边界；判断计算顺序；最后考虑是否压缩空间。</p>
-      <blockquote>动态规划不是一种“套路”，而是一种把重复劳动变成记忆的能力。</blockquote>
-    `,
-  },
-  {
-    id: "https-journey",
-    title: "一次 HTTPS 请求的完整旅程",
-    summary: "从 DNS、TCP、TLS 到响应返回，把散落的网络知识串成一条完整路径。",
-    category: "计算机基础",
-    tags: ["网络", "HTTPS", "TLS"],
-    date: "2026-11-26",
-    updated: "2026-11-30",
+    id: "codex-deepseek-website",
+    title: "用 Codex 接入 DeepSeek，完成一个网站程序的开发闭环",
+    summary: "从需求拆解、页面搭建到模型接入和调试，整理 AI 协作编程完成网站程序的完整流程。",
+    category: "编程实践",
+    tags: ["Codex", "DeepSeek", "网站开发"],
+    date: "2026-12-06",
+    updated: "2026-12-07",
     readTime: 14,
     progress: 100,
-    featured: false,
-    icon: "↝",
-    accent: "purple",
-    body: `
-      <p class="lead">理解一次网页请求，最好的方式不是背协议分层，而是跟着一个数据包走完全程。</p>
-      <h2 id="dns">第一站：找到 IP</h2>
-      <p>浏览器先检查本地缓存，再通过递归解析器逐级查询 DNS。最终拿到的 IP 地址才是后续建立连接的目的地。</p>
-      <h2 id="tcp-tls">第二站：建立可信连接</h2>
-      <p>TCP 三次握手确认双方能够收发数据。随后 TLS 握手验证服务器身份、协商密钥，并把之后的通信内容加密。</p>
-      <div class="article-callout"><span>容易混淆</span><p>HTTP 是应用层协议，HTTPS 不是另一种应用层协议，而是在 HTTP 与传输层之间增加了 TLS 保护。</p></div>
-      <h2 id="http">第三站：发送与响应</h2>
-      <p>浏览器发送请求行、请求头和请求体。服务器处理请求后返回状态码、响应头和响应体。浏览器再解析 HTML，继续请求 CSS、JavaScript 和图片。</p>
-      <blockquote>网络知识不是协议清单，而是一条从域名到像素的传递链。</blockquote>
-    `,
-  },
-  {
-    id: "react-state",
-    title: "React 状态管理：先理解问题，再选择工具",
-    summary: "区分本地状态、共享状态和服务器状态，避免把 Redux 当成所有问题的答案。",
-    category: "前端",
-    tags: ["React", "状态管理", "工程化"],
-    date: "2026-11-22",
-    updated: "2026-11-27",
-    readTime: 11,
-    progress: 58,
-    featured: false,
-    icon: "◈",
-    accent: "coral",
-    body: `
-      <p class="lead">状态管理工具不是在管理“数据”，而是在管理数据变化时，哪些组件需要更新。</p>
-      <h2 id="kinds">先区分状态类型</h2>
-      <p>组件内部交互适合本地状态；跨组件且变化频繁的 UI 信息适合共享状态；来自接口、需要缓存和同步的数据属于服务器状态。三类问题需要不同的工具。</p>
-      <h2 id="choose">选择工具的边界</h2>
-      <p>状态只在父子组件之间流动时，不必引入全局状态库。先让数据靠近使用它的组件，再观察是否有真正无法承受的跨层传递。</p>
-      <div class="article-callout"><span>判断标准</span><p>是否真的有多个互不相邻的组件需要同一份数据？这份状态是否需要在页面切换后继续保留？</p></div>
-      <blockquote>工具解决复杂度，也会带来复杂度。先确认问题值得被解决。</blockquote>
-    `,
-  },
-  {
-    id: "second-brain",
-    title: "如何搭建自己的第二大脑",
-    summary: "从收集、加工到连接，总结一套不会让自己变成“资料囤积者”的笔记方法。",
-    category: "成长",
-    tags: ["学习方法", "知识管理", "复盘"],
-    date: "2026-11-18",
-    updated: "2026-11-24",
-    readTime: 8,
-    progress: 100,
-    featured: false,
-    icon: "✳",
+    featured: true,
+    icon: "⌘",
     accent: "green",
     body: `
-      <p class="lead">第二大脑不是收藏夹的另一个名字。它的核心任务是帮助我们形成判断，而不是囤积更多信息。</p>
-      <h2 id="capture">收集必须足够轻</h2>
-      <p>灵感出现时，先记录一句能唤起记忆的话和来源。不要在最需要思考的时候整理格式，也不要假装“保存了”就等于“学会了”。</p>
-      <h2 id="process">加工比收藏重要</h2>
-      <p>定期把材料转写成自己的语言：它回答了什么？和已知知识有什么联系？我准备在哪个真实场景使用它？无法回答的材料可以放心删掉。</p>
-      <h2 id="connect">让笔记彼此相遇</h2>
-      <p>标签和链接不是为了分类全部世界，而是为了在需要时重新发现联系。每周回看一次旧笔记，比不断寻找新工具更有价值。</p>
-      <blockquote>知识只有经过表达和连接，才会真正变成自己的。</blockquote>
+      <p class="lead">这一节课的重点不是让 AI 一次写出“完美代码”，而是学会把开发任务拆成可以描述、可以生成、也可以验证的小步骤。</p>
+
+      <h2 id="roles">先分清 Codex 与 DeepSeek 的角色</h2>
+      <p>Codex 是帮助阅读、修改和调试代码的 AI 编程协作者；DeepSeek 提供可调用的模型能力。前者参与开发过程，后者可以作为网站功能的一部分，为最终用户生成回答或处理内容。</p>
+      <div class="article-note-grid">
+        <div><strong>Codex</strong><span>理解项目、编写代码、定位错误</span></div>
+        <div><strong>DeepSeek API</strong><span>为网站提供模型推理能力</span></div>
+      </div>
+
+      <h2 id="requirement">第一步：把想法写成开发需求</h2>
+      <p>模糊地说“帮我做一个网站”，AI 很难知道真正目标。有效的需求至少说明页面用途、目标用户、主要功能、视觉方向和技术限制。</p>
+      <pre><code>做一个学习笔记网站：
+1. 首页展示课程进度和最近笔记
+2. 笔记支持分类、标签和搜索
+3. 手机端可以正常阅读
+4. 整体风格安静、像纸质学习手册
+5. 使用纯 HTML、CSS 和 JavaScript</code></pre>
+      <p>需求越具体，生成结果越容易检查。验收标准也应该提前说出来，例如“搜索能在输入后即时过滤笔记”。</p>
+
+      <h2 id="build">第二步：让 Codex 分模块实现</h2>
+      <p>一个可维护的网站通常不是一个巨大的文件。更合理的结构是让 HTML 描述页面、CSS 控制视觉、JavaScript 管理数据和交互，再把笔记内容放进独立的数据文件。</p>
+      <div class="article-callout">
+        <span>协作技巧</span>
+        <p>每次只让 Codex 修改一个明确问题，并在修改后立即运行检查。小步迭代比一次提出十几个需求更容易定位错误。</p>
+      </div>
+
+      <h2 id="deepseek">第三步：安全地接入 DeepSeek</h2>
+      <p>模型接口需要 API Key。API Key 相当于服务凭证，不能直接写在浏览器端 JavaScript 中，否则任何访问者都可能从页面请求中看到并盗用。</p>
+      <pre><code>用户输入
+  ↓
+网站前端
+  ↓
+自己的后端接口
+  ↓（密钥保存在服务器环境变量）
+DeepSeek API
+  ↓
+生成结果返回页面</code></pre>
+      <p>因此真实项目至少需要一层后端代理。静态网站适合展示页面和学习成果；涉及模型密钥时，应增加云函数、Serverless API 或独立后端服务。</p>
+
+      <h2 id="debug">第四步：调试与验收</h2>
+      <p>代码能显示不等于功能正确。我会逐项检查：按钮能否点击、搜索是否过滤、手机是否溢出、错误请求是否提示、刷新后数据是否仍然存在。发现问题时，把浏览器报错、触发步骤和预期结果一起交给 Codex。</p>
+      <ul>
+        <li>先复现问题，再修改代码。</li>
+        <li>一次只改一个原因，避免多个变化互相干扰。</li>
+        <li>修改后重新测试正常路径和异常路径。</li>
+        <li>不要在截图、日志或公开代码中出现真实密钥。</li>
+      </ul>
+
+      <h2 id="delivery">第五步：形成可交付作品</h2>
+      <p>真正完成的网站需要具备清晰结构和说明文档，并能被其他人打开。写 README、整理文件、检查移动端和准备部署，都是开发闭环的一部分，而不是“上线前顺手做的事”。</p>
+
+      <h2 id="my-takeaway">本节课的收获</h2>
+      <blockquote>AI 编程的上限不取决于提示词有多长，而取决于我们能否把问题描述清楚，并认真验证生成结果。</blockquote>
+      <p>我学会了把网站拆成页面、样式、数据、交互和部署几个层次。Codex 可以加速实现，但需求判断、安全意识和最终验收仍由开发者负责。</p>
     `,
   },
   {
-    id: "typescript-extends",
-    title: "TypeScript 类型体操：从 extends 开始",
-    summary: "通过条件类型、分发行为和 infer，拆解最常见的 TypeScript 类型编程技巧。",
-    category: "前端",
-    tags: ["TypeScript", "类型系统", "进阶"],
-    date: "2026-11-12",
-    updated: "2026-11-21",
-    readTime: 16,
-    progress: 20,
-    featured: false,
-    icon: "TS",
+    id: "github-practice",
+    title: "学习 GitHub：把网站代码变成可管理的公开作品",
+    summary: "理解仓库、提交、分支和 Pages 的作用，完成从本地文件到线上网站的发布流程。",
+    category: "发布部署",
+    tags: ["GitHub", "版本管理", "GitHub Pages"],
+    date: "2026-12-07",
+    updated: "2026-12-07",
+    readTime: 11,
+    progress: 100,
+    featured: true,
+    icon: "GH",
     accent: "blue",
     body: `
-      <p class="lead">在 TypeScript 中，<code>extends</code> 不只表示继承。放在条件类型里，它更像一次“这个类型能否赋值给对方”的提问。</p>
-      <h2 id="conditional">条件类型</h2>
-      <p><code>T extends U ? X : Y</code> 会根据类型兼容性返回不同分支。它让类型系统具备了根据输入计算输出的能力。</p>
-      <pre><code>type IsString&lt;T&gt; =
-  T extends string ? true : false;</code></pre>
-      <h2 id="infer">用 infer 捕获结构</h2>
-      <p><code>infer</code> 可以在类型结构匹配成功时，将其中一部分声明成变量。常见于提取函数返回值、数组元素和 Promise 内部类型。</p>
-      <div class="article-callout"><span>提醒</span><p>类型体操适合理解工具类型的实现，但业务代码首要目标是清晰。复杂类型应当封装在边界处，并配上测试。</p></div>
-      <blockquote>让类型承担重复校验，而不是让阅读代码的人承担猜谜游戏。</blockquote>
+      <p class="lead">GitHub 不只是存放代码的地方。它记录文件如何变化，让协作者理解每次修改，也可以直接把我们做好的静态网站发布到互联网。</p>
+
+      <h2 id="repository">仓库是项目的家</h2>
+      <p><strong>Repository</strong> 通常简称仓库，包含项目文件以及这些文件的历史记录。一个学习笔记网站可以有 HTML 页面、样式文件、交互脚本、笔记数据和说明文档。</p>
+      <p>仓库可以是公开的，也可以是私有的。公开仓库适合展示作品、接收反馈和参与开源协作；包含账号信息、密钥或个人隐私的项目必须使用私有仓库。</p>
+
+      <h2 id="commit">提交记录一次有意义的修改</h2>
+      <p><strong>Commit</strong> 是一次版本快照。每完成一个独立变化，就应该提交一次，并用清楚的说明告诉未来的自己或协作者：这次改了什么，以及为什么改。</p>
+      <div class="article-note-grid">
+        <div><strong>不好的提交</strong><span>update、修改一下、最终版</span></div>
+        <div><strong>清楚的提交</strong><span>add three course records</span></div>
+      </div>
+      <p>清晰的提交历史能帮助我们比较版本，也能在出现问题时定位是哪次修改造成影响。</p>
+
+      <h2 id="branch">分支让修改彼此隔离</h2>
+      <p>分支可以理解为一条平行的工作路线。主分支保存相对稳定的版本，新功能可以放到单独分支开发，确认后再合并。小项目即使不常用多分支，也应该理解分支的作用。</p>
+      <pre><code>main       稳定版本
+  └─ feature/course-notes
+             新课程笔记
+             检查完成
+             ↳ 合并回 main</code></pre>
+
+      <h2 id="pages">用 GitHub Pages 发布网站</h2>
+      <p>GitHub Pages 可以把仓库中的静态文件构建成公开网站。对纯 HTML、CSS 和 JavaScript 项目来说，不需要单独购买服务器。</p>
+      <ul>
+        <li>准备一个可以独立打开的 <code>index.html</code>。</li>
+        <li>把资源路径写成相对路径，确保部署在子目录时也能加载。</li>
+        <li>在仓库设置中启用 Pages，并选择发布分支和目录。</li>
+        <li>等待构建完成后，访问 Pages 地址检查页面和资源。</li>
+      </ul>
+      <div class="article-callout">
+        <span>部署检查</span>
+        <p>不要只看首页是否出现。还要检查样式、脚本、图片、手机布局和站内跳转是否都能正常访问。</p>
+      </div>
+
+      <h2 id="workflow">我的发布流程</h2>
+      <p>先确认本地文件完整，再创建仓库并上传；随后配置 Pages，等待构建，最后用公开地址重新测试。以后修改课程内容时，更新对应文件并生成新的提交即可。</p>
+      <pre><code>整理文件
+  → 创建仓库
+  → 提交代码
+  → 启用 GitHub Pages
+  → 等待构建
+  → 验证线上页面</code></pre>
+
+      <h2 id="my-takeaway">本节课的收获</h2>
+      <blockquote>能把作品发布出去，才算真正走完从想法到交付的整个过程。</blockquote>
+      <p>通过 GitHub，我不只是保存了网站文件，还拥有了一条可以回看、可以继续修改、可以分享给他人的成长记录。</p>
     `,
   },
 ];

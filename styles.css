@@ -1620,6 +1620,36 @@ kbd {
   line-height: 1.8;
 }
 
+.record-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.record-note-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 8px;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.record-note-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.record-note-button span {
+  color: var(--accent);
+}
+
 /* Library */
 .page-heading {
   align-items: flex-end;

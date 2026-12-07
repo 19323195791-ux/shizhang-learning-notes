@@ -8,11 +8,9 @@ const STORAGE_KEYS = {
 };
 
 const categoryColors = {
-  前端: "coral",
-  后端: "blue",
-  算法: "gold",
-  计算机基础: "purple",
-  成长: "green",
+  人工智能: "coral",
+  编程实践: "green",
+  发布部署: "blue",
 };
 
 const iconPaths = {
@@ -171,6 +169,12 @@ function lessonRecord(record) {
             <p>${escapeHtml(record.gain)}</p>
           </div>
         </div>
+        <div class="record-actions">
+          <button type="button" class="record-note-button" data-note-open="${escapeHtml(record.noteId || "")}">
+            阅读本节课程笔记
+            <span>→</span>
+          </button>
+        </div>
       </div>
     </article>
   `;
@@ -239,7 +243,7 @@ function renderLibrary() {
     return b.updated.localeCompare(a.updated);
   });
 
-  $("#library-count").textContent = `共 ${notes.length} 篇笔记`;
+  $("#library-count").textContent = `共 ${notes.length} 篇课程笔记`;
   $("#notes-grid").innerHTML = notes.map(noteCard).join("");
   $("#notes-empty").hidden = notes.length > 0;
 }
