@@ -11,6 +11,7 @@ const categoryColors = {
   人工智能: "coral",
   编程实践: "green",
   发布部署: "blue",
+  技能创作: "gold",
 };
 
 const iconPaths = {
@@ -76,7 +77,8 @@ function formatDate(dateString) {
 
 function relativeDate(dateString) {
   const target = new Date(`${dateString}T00:00:00`);
-  const today = new Date("2026-12-07T00:00:00");
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const days = Math.round((today - target) / 86400000);
   if (days <= 0) return "今天";
   if (days === 1) return "昨天";
@@ -132,7 +134,7 @@ function lessonPreviewCard(record) {
         ${record.points.slice(0, 2).map((point) => `<span>${escapeHtml(point)}</span>`).join("")}
       </div>
       <div class="lesson-card-footer">
-        <span>学习记录 0${record.lesson} / 03</span>
+        <span>学习记录 ${String(record.lesson).padStart(2, "0")} / ${String(LEARNING_RECORDS.length).padStart(2, "0")}</span>
         <span>查看详情 →</span>
       </div>
     </article>
